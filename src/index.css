@@ -1,0 +1,4 @@
+/* Bootstrap does most of the styling. We only reset the page margin. */
+body {
+  margin: 0;
+}
