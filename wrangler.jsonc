@@ -1,0 +1,12 @@
+{
+  // Name of the site on Cloudflare. It must match the name we type in the dashboard.
+  "name": "gims-arena",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    // The folder that "npm run build" creates
+    "directory": "./dist",
+    // For a React site with pages: unknown addresses open index.html,
+    // so React Router can show the right page
+    "not_found_handling": "single-page-application"
+  }
+}
