@@ -1,15 +1,12 @@
-// This is the first file that runs. It starts React and turns on the router.
+// First file that runs. Bootstrap is loaded FIRST, then our theme overrides it.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router'
 import 'bootstrap/dist/css/bootstrap.min.css'
-import './index.css'
+import './styles/theme.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <App />
   </StrictMode>,
 )
