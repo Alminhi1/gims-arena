@@ -890,3 +890,29 @@ a {
     animation: none !important;
   }
 }
+
+/* ===== Refinements added after design review ===== */
+
+/* 1. Focus and error rings are drawn INSIDE the box.
+      An inset shadow is not cut away by clip-path, so it stays visible. */
+.arena-control:focus,
+.form-control.arena-control:focus,
+.form-select.arena-control:focus {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.arena-control--error,
+.form-control.arena-control--error,
+.form-select.arena-control--error {
+  border-color: var(--accent) !important;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* 2. Small code text uses our red, not Bootstrap's pink */
+code {
+  color: var(--accent);
+}
+
+/* 3. Placeholder text a little brighter (better contrast) */
+.arena-control::placeholder {
+  color: rgba(155, 155, 176, 0.85);
+}
