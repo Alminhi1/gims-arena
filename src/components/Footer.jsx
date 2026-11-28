@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Container, Row, Col } from 'react-bootstrap';
 import { Flame, MapPin, Mail, ShieldCheck } from 'lucide-react';
 
