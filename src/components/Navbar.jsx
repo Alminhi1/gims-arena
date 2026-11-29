@@ -96,13 +96,14 @@ export default function Navbar({
           <div className="d-none d-lg-flex align-items-center gap-2">
             {user ? (
               <>
-                <span
-                  className="text-muted-arena font-mono text-truncate"
+                <Link
+                  to="/profile"
+                  className="text-muted-arena font-mono text-truncate text-decoration-none"
                   style={{ fontSize: '0.8rem', maxWidth: '170px' }}
-                  title={displayName}
+                  title="Open my profile"
                 >
                   {displayName}
-                </span>
+                </Link>
                 <Button variant="ghost" size="sm" onClick={onLogoutClick}>
                   Log out
                 </Button>
@@ -159,9 +160,13 @@ export default function Navbar({
             </div>
             {user ? (
               <div>
-                <div className="text-muted-arena font-mono text-truncate mb-2" style={{ fontSize: '0.8rem' }}>
+                <Link
+                  to="/profile"
+                  className="d-block text-muted-arena font-mono text-truncate text-decoration-none mb-2"
+                  style={{ fontSize: '0.8rem' }}
+                >
                   {displayName}
-                </div>
+                </Link>
                 <Button variant="secondary" size="sm" className="w-100" onClick={onLogoutClick}>
                   Log out
                 </Button>

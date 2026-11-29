@@ -4,6 +4,16 @@ import { supabase } from './supabaseClient'
 
 const AuthContext = createContext(null)
 
+// Reads the logged-in person's own profile row. The database rules (RLS) return only their row.
+async function loadProfile(userId) {
+  const { data } = await supabase
+    .from('profiles')
+    .select('full_name, phone, university_name, participant_type, role')
+    .eq('id', userId)
+    .maybeSingle()
+  return data
+}
+
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
@@ -21,8 +31,7 @@ export function AuthProvider({ children }) {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  // 2. When someone is logged in, load THEIR profile row.
-  // The database rules (RLS) only ever return the row that belongs to them.
+  // 2. When someone is logged in, load their profile.
   const userId = session?.user?.id
   useEffect(() => {
     if (!userId) {
@@ -30,14 +39,9 @@ export function AuthProvider({ children }) {
       return
     }
     let cancelled = false
-    supabase
-      .from('profiles')
-      .select('full_name, role')
-      .eq('id', userId)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled) setProfile(data)
-      })
+    loadProfile(userId).then((data) => {
+      if (!cancelled) setProfile(data)
+    })
     return () => {
       cancelled = true
     }
@@ -48,12 +52,16 @@ export function AuthProvider({ children }) {
     profile,
     loading,
     signOut: () => supabase.auth.signOut(),
+    // Call this after saving the profile, so the navbar shows the new name
+    refreshProfile: async () => {
+      if (userId) setProfile(await loadProfile(userId))
+    },
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-// Any page can call useAuth() to get { user, profile, loading, signOut }
+// Any page can call useAuth() to get { user, profile, loading, signOut, refreshProfile }
 export function useAuth() {
   return useContext(AuthContext)
 }
