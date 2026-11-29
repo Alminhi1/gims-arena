@@ -13,7 +13,6 @@ import Button from './Button'
  * - activeSection: optional active link label
  */
 const NAV_LINKS = [
-  { label: 'Events', target: 'events' },
   { label: 'Ambassadors', target: 'ambassadors' },
   { label: 'Partners', target: 'partners' },
   { label: 'FAQ', target: 'faq' },
@@ -84,6 +83,12 @@ export default function Navbar({
                 {item.label}
               </button>
             ))}
+           <Link
+              to="/events"
+              className={`arena-nav-link ${location.pathname === '/events' ? 'active' : ''}`}
+            >
+              Events
+            </Link>
             <Link
               to="/design"
               className={`arena-nav-link ${location.pathname === '/design' ? 'active' : ''}`}
@@ -151,6 +156,12 @@ export default function Navbar({
                   {item.label}
                 </button>
               ))}
+              <Link
+                to="/events"
+                className={`arena-nav-link py-2 ${location.pathname === '/events' ? 'active' : ''}`}
+              >
+                Events
+              </Link>
               <Link
                 to="/design"
                 className={`arena-nav-link py-2 ${location.pathname === '/design' ? 'active' : ''}`}
