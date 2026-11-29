@@ -120,7 +120,7 @@ export default function ProfilePage() {
               options={TYPE_OPTIONS}
               value={form.participant_type}
               onChange={(e) => setField('participant_type', e.target.value)}
-              hint="Staff will check this against your ID photo."
+              hint="This decides how you enter the campus: outsiders show their QR pass at the gate."
             />
             <Button variant="primary" size="md" type="submit" loading={saving}>
               Save Profile
