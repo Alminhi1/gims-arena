@@ -9,15 +9,7 @@ import { TextInput, Checkbox } from '../components/FormField'
 import { arenaToast } from '../utils/toast'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../lib/AuthContext'
-
-// Same rule as the Supabase setting: 8+ characters with lowercase, uppercase, digit and symbol.
-function passwordProblem(pw) {
-  if (pw.length < 8) return 'Use at least 8 characters.'
-  if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw)) {
-    return 'Use a lowercase letter, an uppercase letter, a digit and a symbol.'
-  }
-  return ''
-}
+import { passwordProblem } from '../utils/password'
 
 // Only allow going back to a page INSIDE our site (stops "open redirect" tricks).
 function safeNext(raw) {
@@ -254,7 +246,7 @@ export default function AuthPage({ mode = 'login' }) {
                           type="button"
                           className="bg-transparent border-0 font-mono text-muted-arena p-0"
                           style={{ fontSize: '0.78rem', cursor: 'pointer' }}
-                          onClick={() => arenaToast.info('Password reset', 'This arrives in the next step.')}
+                          onClick={() => navigate('/forgot-password')}
                         >
                           Forgot password?
                         </button>

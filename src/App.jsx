@@ -17,6 +17,11 @@ import AuthPage from './pages/AuthPage'
 import DesignSystemPage from './pages/DesignSystemPage'
 import NotFoundPage from './pages/NotFoundPage'
 
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
+import ProtectedRoute from './components/ProtectedRoute'
+import { Container } from 'react-bootstrap'
+
 // AppShell sits INSIDE the router and the auth provider, so it can use both.
 function AppShell() {
   const navigate = useNavigate()
@@ -60,6 +65,19 @@ function AppShell() {
           />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />
+                    <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Container className="py-5 my-5">
+                  <h1>Profile</h1>
+                  <p className="text-muted-arena">The real profile page comes in the next step.</p>
+                </Container>
+              </ProtectedRoute>
+            }
+          />
           <Route path="/design" element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
