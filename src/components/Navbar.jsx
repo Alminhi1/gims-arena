@@ -1,53 +1,60 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
-import { Container } from 'react-bootstrap';
-import { Menu, X, Flame } from 'lucide-react';
-import Button from './Button';
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { Container } from 'react-bootstrap'
+import { Menu, X, Flame } from 'lucide-react'
+import Button from './Button'
 
 /**
- * Navbar — Sticky top navigation bar that shrinks and blurs on scroll.
- *
+ * Navbar: sticky top bar that shrinks and blurs on scroll.
  * Props:
- * - onLoginClick: function — optional callback when Login is clicked
- * - onSignupClick: function — optional callback when Sign up is clicked
- * - activeSection: string — optional active link label
+ * - user: the logged-in user or null
+ * - displayName: text shown for the logged-in user
+ * - onLoginClick, onSignupClick, onLogoutClick: button actions
+ * - activeSection: optional active link label
  */
 const NAV_LINKS = [
   { label: 'Events', target: 'events' },
   { label: 'Ambassadors', target: 'ambassadors' },
   { label: 'Partners', target: 'partners' },
   { label: 'FAQ', target: 'faq' },
-];
+]
 
-export default function Navbar({ onLoginClick, onSignupClick, activeSection = '' }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+export default function Navbar({
+  user = null,
+  displayName = '',
+  onLoginClick,
+  onSignupClick,
+  onLogoutClick,
+  activeSection = '',
+}) {
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const onScroll = () => setScrolled(window.scrollY > 28)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Close mobile menu when route changes
   useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+    setMobileOpen(false)
+  }, [location.pathname])
 
   const handleSectionClick = (sectionId) => {
-    setMobileOpen(false);
+    setMobileOpen(false)
     if (location.pathname !== '/') {
-      navigate(`/#${sectionId}`);
+      navigate(`/#${sectionId}`)
       setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-      return;
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      }, 120)
+      return
     }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-  };
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
     <header className={`arena-navbar ${scrolled ? 'arena-navbar--scrolled' : ''}`}>
@@ -85,14 +92,31 @@ export default function Navbar({ onLoginClick, onSignupClick, activeSection = ''
             </Link>
           </div>
 
-          {/* Desktop Auth CTAs */}
+          {/* Desktop Auth area */}
           <div className="d-none d-lg-flex align-items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={onLoginClick}>
-              Login
-            </Button>
-            <Button variant="primary" size="sm" onClick={onSignupClick}>
-              Sign up
-            </Button>
+            {user ? (
+              <>
+                <span
+                  className="text-muted-arena font-mono text-truncate"
+                  style={{ fontSize: '0.8rem', maxWidth: '170px' }}
+                  title={displayName}
+                >
+                  {displayName}
+                </span>
+                <Button variant="ghost" size="sm" onClick={onLogoutClick}>
+                  Log out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" size="sm" onClick={onLoginClick}>
+                  Login
+                </Button>
+                <Button variant="primary" size="sm" onClick={onSignupClick}>
+                  Sign up
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -133,17 +157,28 @@ export default function Navbar({ onLoginClick, onSignupClick, activeSection = ''
                 Design Kit
               </Link>
             </div>
-            <div className="d-grid gap-2" style={{ gridTemplateColumns: '1fr 1fr' }}>
-              <Button variant="secondary" size="sm" onClick={onLoginClick}>
-                Login
-              </Button>
-              <Button variant="primary" size="sm" onClick={onSignupClick}>
-                Sign up
-              </Button>
-            </div>
+            {user ? (
+              <div>
+                <div className="text-muted-arena font-mono text-truncate mb-2" style={{ fontSize: '0.8rem' }}>
+                  {displayName}
+                </div>
+                <Button variant="secondary" size="sm" className="w-100" onClick={onLogoutClick}>
+                  Log out
+                </Button>
+              </div>
+            ) : (
+              <div className="d-grid gap-2" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                <Button variant="secondary" size="sm" onClick={onLoginClick}>
+                  Login
+                </Button>
+                <Button variant="primary" size="sm" onClick={onSignupClick}>
+                  Sign up
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </Container>
     </header>
-  );
+  )
 }

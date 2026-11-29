@@ -9,16 +9,19 @@ import ArenaToaster from './components/ArenaToaster'
 import AskArenaChatBubble from './components/AskArenaChatBubble'
 import Modal from './components/Modal'
 import Button from './components/Button'
+import { arenaToast } from './utils/toast'
+import { AuthProvider, useAuth } from './lib/AuthContext'
 
 import LandingPage from './pages/LandingPage'
+import AuthPage from './pages/AuthPage'
 import DesignSystemPage from './pages/DesignSystemPage'
 import NotFoundPage from './pages/NotFoundPage'
 
-// AppShell sits INSIDE the router, so it can use useNavigate (page change without reload).
+// AppShell sits INSIDE the router and the auth provider, so it can use both.
 function AppShell() {
   const navigate = useNavigate()
   const { pathname, hash } = useLocation()
-  // Remembers which event the visitor clicked "Register" on
+  const { user, profile, signOut } = useAuth()
   const [prompt, setPrompt] = useState({ open: false, eventTitle: '' })
 
   // Every new page starts at the top (unless the address has a #section)
@@ -32,15 +35,31 @@ function AppShell() {
     navigate(path)
   }
 
+  const handleLogout = async () => {
+    await signOut()
+    arenaToast.info('Logged out', 'See you in the arena.')
+    navigate('/')
+  }
+
+  const displayName = profile?.full_name || user?.email || ''
+
   return (
     <div className="arena-scanlines d-flex flex-column min-vh-100">
-      <Navbar onLoginClick={() => navigate('/login')} onSignupClick={() => navigate('/signup')} />
+      <Navbar
+        user={user}
+        displayName={displayName}
+        onLoginClick={() => navigate('/login')}
+        onSignupClick={() => navigate('/signup')}
+        onLogoutClick={handleLogout}
+      />
       <div className="flex-grow-1">
         <Routes>
           <Route
             path="/"
             element={<LandingPage onOpenRegister={(ev) => setPrompt({ open: true, eventTitle: ev?.title || '' })} />}
           />
+          <Route path="/login" element={<AuthPage mode="login" />} />
+          <Route path="/signup" element={<AuthPage mode="signup" />} />
           <Route path="/design" element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -84,7 +103,9 @@ export default function App() {
     // MotionConfig: every animation respects the visitor's "reduce motion" setting
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <AppShell />
+        <AuthProvider>
+          <AppShell />
+        </AuthProvider>
       </BrowserRouter>
     </MotionConfig>
   )
