@@ -65,7 +65,7 @@ export function formatDateLabel(iso) {
   return `${date} • ${time}`
 }
 
-function teamLabel(row) {
+export function teamLabel(row) {
   if (row.team_max === 1) return 'Solo'
   return row.team_min === row.team_max ? `Team of ${row.team_max}` : `Team of ${row.team_min}-${row.team_max}`
 }
@@ -102,4 +102,19 @@ export async function fetchPublicEvents() {
     .limit(200)
   if (error) throw error
   return data.map(toCardEvent)
+}
+// One public event by id (the raw database row). Returns null when it does not exist,
+// is not public, or the id is not a valid id.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export async function fetchPublicEvent(id) {
+  if (!UUID_RE.test(id)) return null
+  const { data, error } = await supabase
+    .from('events')
+    .select(EVENT_COLUMNS)
+    .eq('id', id)
+    .in('status', ['published', 'cancelled'])
+    .maybeSingle()
+  if (error) throw error
+  return data
 }

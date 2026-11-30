@@ -17,6 +17,7 @@ import AuthPage from './pages/AuthPage'
 import DesignSystemPage from './pages/DesignSystemPage'
 import NotFoundPage from './pages/NotFoundPage'
 import EventsPage from './pages/EventsPage'
+import EventDetailPage from './pages/EventDetailPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -66,10 +67,8 @@ function AppShell() {
           />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />
-          <Route
-            path="/events"
-            element={<EventsPage onOpenRegister={(ev) => setPrompt({ open: true, eventTitle: ev?.title || '' })} />}
-          />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/events/:eventId" element={<EventDetailPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

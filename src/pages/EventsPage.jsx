@@ -12,6 +12,7 @@ import Badge from '../components/Badge'
 import EmptyState from '../components/EmptyState'
 import ErrorState from '../components/ErrorState'
 import Skeleton from '../components/Skeleton'
+import { useNavigate } from 'react-router'
 
 const STATUS_FILTERS = ['All', 'Live', 'Open', 'Upcoming', 'Closed']
 const CATEGORY_FILTERS = ['All', 'Gaming', 'Programming', 'Other']
@@ -23,7 +24,9 @@ const SORT_OPTIONS = [
 ]
 const PAGE_SIZE = 6
 
-export default function EventsPage({ onOpenRegister }) {
+export default function EventsPage() {
+  const navigate = useNavigate()
+  const openEvent = (ev) => navigate(`/events/${ev.id}`)
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
@@ -259,7 +262,7 @@ export default function EventsPage({ onOpenRegister }) {
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.25, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <EventCard event={event} onRegister={(ev) => onOpenRegister?.(ev)} />
+                      <EventCard event={event} onRegister={openEvent} onSelect={openEvent} />
                     </motion.div>
                   </Col>
                 ))}
