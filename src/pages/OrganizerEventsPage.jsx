@@ -1,6 +1,6 @@
 // OrganizerEventsPage: "My Events" for organizers and admins. Shows every event they own, drafts included.
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Container } from 'react-bootstrap'
 import { Plus } from 'lucide-react'
 
@@ -18,6 +18,7 @@ const STATUS_TEXT = { draft: 'DRAFT', published: 'PUBLISHED', cancelled: 'CANCEL
 
 export default function OrganizerEventsPage() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
@@ -74,7 +75,7 @@ export default function OrganizerEventsPage() {
               variant="primary"
               size="sm"
               iconLeft={<Plus size={14} />}
-              onClick={() => arenaToast.info('New event', 'The event form arrives in the next step.')}
+              onClick={() => navigate('/organizer/events/new')}
             >
               New Event
             </Button>
@@ -112,6 +113,9 @@ export default function OrganizerEventsPage() {
                   </div>
 
                   <div className="d-flex gap-2 flex-shrink-0">
+                    <Link to={`/organizer/events/${ev.id}/edit`} className="arena-btn arena-btn--ghost arena-btn--sm">
+                      Edit
+                    </Link>
                     {ev.status === 'published' && (
                       <Link to={`/events/${ev.id}`} className="arena-btn arena-btn--ghost arena-btn--sm">
                         View

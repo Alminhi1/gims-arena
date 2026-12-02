@@ -24,6 +24,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import ProfilePage from './pages/ProfilePage'
 import RoleRoute from './components/RoleRoute'
 import OrganizerEventsPage from './pages/OrganizerEventsPage'
+import EventFormPage from './pages/EventFormPage'
 
 // AppShell sits INSIDE the router and the auth provider, so it can use both.
 function AppShell() {
@@ -76,6 +77,22 @@ function AppShell() {
             element={
               <RoleRoute roles={['organizer', 'admin']}>
                 <OrganizerEventsPage />
+              </RoleRoute>
+            }
+          />
+                    <Route
+            path="/organizer/events/new"
+            element={
+              <RoleRoute roles={['organizer', 'admin']}>
+                <EventFormPage key="new" />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="/organizer/events/:eventId/edit"
+            element={
+              <RoleRoute roles={['organizer', 'admin']}>
+                <EventFormPage key="edit" />
               </RoleRoute>
             }
           />

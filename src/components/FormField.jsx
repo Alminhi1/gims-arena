@@ -111,6 +111,7 @@ export function FileUpload({
   label = 'Upload Payment Proof',
   accept = 'image/*',
   hint = 'PNG or JPG screenshot (max 5 MB)',
+  prompt = 'Click to choose screenshot',
   onFileChange,
   required = false,
 }) {
@@ -148,7 +149,7 @@ export function FileUpload({
         <label htmlFor={id} className="arena-dropzone d-block w-100">
           <UploadCloud size={24} className="text-accent mb-2" />
           <div className="font-display fw-semibold" style={{ fontSize: '0.95rem' }}>
-            Click to choose screenshot
+            {prompt}
           </div>
           <div className="font-mono text-muted-arena mt-1" style={{ fontSize: '0.74rem' }}>
             {hint}
