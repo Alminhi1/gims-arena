@@ -22,7 +22,8 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import ProfilePage from './pages/ProfilePage'
-
+import RoleRoute from './components/RoleRoute'
+import OrganizerEventsPage from './pages/OrganizerEventsPage'
 
 // AppShell sits INSIDE the router and the auth provider, so it can use both.
 function AppShell() {
@@ -54,6 +55,7 @@ function AppShell() {
     <div className="arena-scanlines d-flex flex-column min-vh-100">
       <Navbar
         user={user}
+        role={profile?.role}
         displayName={displayName}
         onLoginClick={() => navigate('/login')}
         onSignupClick={() => navigate('/signup')}
@@ -69,6 +71,14 @@ function AppShell() {
           <Route path="/signup" element={<AuthPage mode="signup" />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/events/:eventId" element={<EventDetailPage />} />
+          <Route
+            path="/organizer"
+            element={
+              <RoleRoute roles={['organizer', 'admin']}>
+                <OrganizerEventsPage />
+              </RoleRoute>
+            }
+          />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

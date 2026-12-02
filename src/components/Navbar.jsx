@@ -21,6 +21,7 @@ const NAV_LINKS = [
 export default function Navbar({
   user = null,
   displayName = '',
+  role = '',
   onLoginClick,
   onSignupClick,
   onLogoutClick,
@@ -101,6 +102,11 @@ export default function Navbar({
           <div className="d-none d-lg-flex align-items-center gap-2">
             {user ? (
               <>
+              {(role === 'organizer' || role === 'admin') && (
+                  <Link to="/organizer" className="arena-nav-link">
+                    Organizer
+                  </Link>
+                )}
                 <Link
                   to="/profile"
                   className="text-muted-arena font-mono text-truncate text-decoration-none"
@@ -171,6 +177,11 @@ export default function Navbar({
             </div>
             {user ? (
               <div>
+                {(role === 'organizer' || role === 'admin') && (
+                  <Link to="/organizer" className="arena-nav-link d-block py-2">
+                    Organizer
+                  </Link>
+                )}
                 <Link
                   to="/profile"
                   className="d-block text-muted-arena font-mono text-truncate text-decoration-none mb-2"
